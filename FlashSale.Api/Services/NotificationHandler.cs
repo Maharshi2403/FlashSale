@@ -1,40 +1,64 @@
-
-
-
-
+using System.Net.Mail;
 using System.Net.Http.Json;
 using System.Text.Encodings.Web;
+using Model.ServicesHandler;
 using OrderMessage.OrderEvent;
-using Service.ServicesHandler;
 
 namespace Services.NotificationHandler;
 
-
-
-public class NotificationHandler : ServiceHandler
+public sealed class NotificationHandler : ServiceHandler
 {
     private readonly HttpClient _httpClient;
     private readonly IConfiguration _configuration;
+    private readonly ILogger<NotificationHandler> _logger;
 
-    public NotificationHandler(HttpClient httpClient, IConfiguration configuration)
+    public NotificationHandler(
+        HttpClient httpClient,
+        IConfiguration configuration,
+        ILogger<NotificationHandler> logger)
     {
         _httpClient = httpClient;
         _configuration = configuration;
+        _logger = logger;
     }
 
     public async ValueTask HandleAsync(OrderEvent data, CancellationToken cancellationToken)
     {
         var apiKey = _configuration["Brevo:ApiKey"];
         var senderEmail = _configuration["Brevo:SenderEmail"];
-        var senderName = _configuration["Brevo:SenderName"] ?? "FlashSale";
-        var recipientEmail = "maharshi7178.p@gmail.com";
+        var recipientDomain = _configuration["Brevo:RecipientDomain"];
 
         if (string.IsNullOrWhiteSpace(apiKey) ||
             string.IsNullOrWhiteSpace(senderEmail) ||
-            string.IsNullOrWhiteSpace(recipientEmail))
+            string.IsNullOrWhiteSpace(data._userId))
         {
-            throw new InvalidOperationException(
-                "Configure Brevo:ApiKey, Brevo:SenderEmail, and Brevo:RecipientEmail.");
+            _logger.LogDebug("Email notification is not configured for order {OrderId}.", data._orderId);
+            return;
+        }
+
+        var recipientEmail = data._userId.Contains('@')
+            ? data._userId
+            : string.IsNullOrWhiteSpace(recipientDomain)
+                ? null
+                : $"{data._userId}@{recipientDomain}";
+
+        if (recipientEmail is null)
+        {
+            _logger.LogWarning(
+                "Email notification recipient domain is not configured for order {OrderId}.",
+                data._orderId);
+            return;
+        }
+
+        try
+        {
+            recipientEmail = new MailAddress(recipientEmail).Address;
+            senderEmail = new MailAddress(senderEmail).Address;
+        }
+        catch (FormatException)
+        {
+            _logger.LogWarning("Email notification address is invalid for order {OrderId}.", data._orderId);
+            return;
         }
 
         var subject = $"FlashSale order {data._orderId}: {data._state}";
@@ -51,7 +75,11 @@ public class NotificationHandler : ServiceHandler
         request.Headers.Add("api-key", apiKey);
         request.Content = JsonContent.Create(new
         {
-            sender = new { name = senderName, email = senderEmail },
+            sender = new
+            {
+                name = _configuration["Brevo:SenderName"] ?? "FlashSale",
+                email = senderEmail
+            },
             to = new[] { new { email = recipientEmail } },
             subject,
             htmlContent
@@ -60,11 +88,10 @@ public class NotificationHandler : ServiceHandler
         using var response = await _httpClient.SendAsync(request, cancellationToken);
         if (!response.IsSuccessStatusCode)
         {
-            var responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
-            throw new HttpRequestException(
-                $"Brevo email request failed ({(int)response.StatusCode}): {responseBody}",
-                null,
-                response.StatusCode);
+            _logger.LogWarning(
+                "Email notification failed for order {OrderId} with status {StatusCode}.",
+                data._orderId,
+                (int)response.StatusCode);
         }
     }
 }

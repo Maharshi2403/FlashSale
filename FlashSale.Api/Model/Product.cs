@@ -35,4 +35,7 @@ public class Product
         _Description = description != null ? description : null;
         _Specs = specs != null ? specs : null;
     }
+
+    // Inventory entries are swapped with compare-and-swap, so updates work on a copy.
+    public Product Clone() => (Product)MemberwiseClone();
 }

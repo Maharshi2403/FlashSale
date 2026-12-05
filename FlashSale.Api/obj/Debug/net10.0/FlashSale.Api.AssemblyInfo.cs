@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FlashSale.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ec19bc6fa2e44338b90f3ab7e6e4d4a51d857236")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cd81b860e7ce631c8af74ad0062e3d0092c6ae7c")]
 [assembly: System.Reflection.AssemblyProductAttribute("FlashSale.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FlashSale.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -2,9 +2,11 @@
 using OrderMessage.OrderEvent;
 
 
-namespace Service.ServicesHandler;
+namespace Model.ServicesHandler;
 
 
+
+// handler definition
 public interface ServiceHandler
 {
     ValueTask HandleAsync(

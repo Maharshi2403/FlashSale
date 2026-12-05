@@ -1,18 +1,24 @@
 {
   "version": 2,
-  "dgSpecHash": "AnF/xbH0mno=",
+  "dgSpecHash": "4WPZMZDspvc=",
   "success": true,
   "projectFilePath": "/Users/maharshi/Documents/v2.0/FlashSale/FlashSale.Api/FlashSale.Api.csproj",
   "expectedPackageFiles": [
     "/Users/maharshi/.nuget/packages/disruptor/6.0.1/disruptor.6.0.1.nupkg.sha512",
-    "/Users/maharshi/.nuget/packages/microsoft.extensions.apidescription.server/6.0.5/microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
-    "/Users/maharshi/.nuget/packages/microsoft.openapi/1.6.14/microsoft.openapi.1.6.14.nupkg.sha512",
-    "/Users/maharshi/.nuget/packages/swashbuckle.aspnetcore/6.6.2/swashbuckle.aspnetcore.6.6.2.nupkg.sha512",
-    "/Users/maharshi/.nuget/packages/swashbuckle.aspnetcore.swagger/6.6.2/swashbuckle.aspnetcore.swagger.6.6.2.nupkg.sha512",
-    "/Users/maharshi/.nuget/packages/swashbuckle.aspnetcore.swaggergen/6.6.2/swashbuckle.aspnetcore.swaggergen.6.6.2.nupkg.sha512",
-    "/Users/maharshi/.nuget/packages/swashbuckle.aspnetcore.swaggerui/6.6.2/swashbuckle.aspnetcore.swaggerui.6.6.2.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/microsoft.identitymodel.logging/5.2.4/microsoft.identitymodel.logging.5.2.4.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/microsoft.identitymodel.protocols/5.2.4/microsoft.identitymodel.protocols.5.2.4.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/microsoft.identitymodel.tokens/5.2.4/microsoft.identitymodel.tokens.5.2.4.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/microsoft.identitymodel.tokens.saml/5.2.4/microsoft.identitymodel.tokens.saml.5.2.4.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/microsoft.identitymodel.xml/5.2.4/microsoft.identitymodel.xml.5.2.4.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/microsoft.netcore.platforms/1.1.0/microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/netstandard.library/1.6.1/netstandard.library.1.6.1.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/sustainsys.saml2/2.11.0/sustainsys.saml2.2.11.0.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/sustainsys.saml2.aspnetcore2/2.11.0/sustainsys.saml2.aspnetcore2.2.11.0.nupkg.sha512",
     "/Users/maharshi/.nuget/packages/sylvan.data/0.2.17/sylvan.data.0.2.17.nupkg.sha512",
-    "/Users/maharshi/.nuget/packages/sylvan.data.csv/1.4.4/sylvan.data.csv.1.4.4.nupkg.sha512"
+    "/Users/maharshi/.nuget/packages/sylvan.data.csv/1.4.4/sylvan.data.csv.1.4.4.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/system.configuration.configurationmanager/4.4.1/system.configuration.configurationmanager.4.4.1.nupkg.sha512",
+    "/Users/maharshi/.nuget/packages/system.security.cryptography.protecteddata/4.4.0/system.security.cryptography.protecteddata.4.4.0.nupkg.sha512"
   ],
   "logs": []
 }

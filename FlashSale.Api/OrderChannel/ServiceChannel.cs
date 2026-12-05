@@ -1,6 +1,6 @@
 using System.Threading.Channels;
 using OrderMessage.OrderEvent;
-using Service.ServicesHandler;
+using Model.ServicesHandler;
 
 namespace OrderChanel.ServiceChannel;
 
@@ -31,6 +31,7 @@ public class ServiceChannel
     }
 
    
+   // Channel reader call all defined handles for each order
 
     private async Task ProcessHandlersAsync(
         IEnumerable<ServiceHandler> handlers,

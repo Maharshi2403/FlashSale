@@ -1,3 +1,4 @@
+using System.Threading.Tasks.Dataflow;
 using Disruptor;
 using Inventory.InventorySchema;
 using OrderChanel.ServiceChannel;
@@ -20,16 +21,27 @@ public  class InventoryReservationHandler: IEventHandler<OrderEvent>
 
     public  void OnEvent(OrderEvent data,long sequence, bool endOfBatch)
     {
-        var token = _inventory.TryReserv(data._productId, data._qty);
+        var token = _inventory.TryReserv(data);
 
         if (token is not null)
         {
             data._reservation = token;
             data._state = OrderState.RESERVED;
-            // Fire addinal services and forget move to next order
-            if (!_channel.Writer.TryWrite(data))
+            var orderSnapshot = new OrderEvent(
+                data._productId,
+                data._qty,
+                data._userId,
+                data._reservation,
+                data._state,
+                data._orderId,
+                data._timeStamp)
             {
-                Console.WriteLine("Channel is Full");
+                _price = data._price
+            };
+            // write order into channel, channel process additional services to complete these order
+            if (!_channel.Writer.TryWrite(orderSnapshot))
+            {
+                Console.Error.WriteLine($"Unable to queue order {data._orderId} for processing.");
             }
             
             return;

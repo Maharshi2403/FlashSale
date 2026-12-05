@@ -1,8 +1,6 @@
 
 using OrderMessage.OrderEvent;
-using Service.ServicesHandler;
-using Sylvan.Data;
-using Sylvan.Data.Csv;
+using Model.ServicesHandler;
 
 
 
@@ -10,9 +8,9 @@ using Sylvan.Data.Csv;
 public class OrderWriter: ServiceHandler
 {
     
-    string _filepath = "./Data/Orders.csv";
+    private readonly string _filepath = "./Data/Orders.csv";
     
-    StreamWriter _writer;
+    private readonly StreamWriter _writer;
 
     public OrderWriter()
     {
@@ -20,27 +18,40 @@ public class OrderWriter: ServiceHandler
             Path.GetDirectoryName(Path.GetFullPath(_filepath))!
         );
         
-        _writer = new StreamWriter(_filepath, append: false);
+        var writeHeader = !File.Exists(_filepath) || new FileInfo(_filepath).Length == 0;
+        _writer = new StreamWriter(_filepath, append: true);
 
-        // write line
-         _writer.WriteLine(
-            "OrderId,UserId,ProductId,Quantity,Price,Timestamp,Status"
-        );
+        if (writeHeader)
+        {
+            _writer.WriteLine("OrderId,UserId,ProductId,Quantity,Price,Timestamp,Status");
+            _writer.Flush();
+        }
     }
 
     public ValueTask HandleAsync(OrderEvent data, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+
         _writer.WriteLine(string.Join(",",
                 data._orderId,
-                data._userId,
+            FormatCsvField(data._userId),
                 data._productId,
                 data._qty,
                 data._price,
                 data._timeStamp,
                 data._state
             ));
+        _writer.Flush();
       
         return ValueTask.CompletedTask;
+    }
+
+    private static string FormatCsvField(string value)
+    {
+        if (value.IndexOfAny([',', '"', '\r', '\n']) < 0)
+            return value;
+
+        return $"\"{value.Replace("\"", "\"\"")}\"";
     }
 
   
