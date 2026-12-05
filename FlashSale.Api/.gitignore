@@ -1,1 +1,5 @@
 /bin
+
+# Local config with secrets
+appsettings.json
+appsettings.*.json
